@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="PaginasAmarillas.Cli/PaginasAmarillas.Cli.csproj" />
+  <Project Path="PaginasAmarillas.Core/PaginasAmarillas.Core.csproj" />
+  <Project Path="PaginasAmarillas.Windows/PaginasAmarillas.Windows.csproj" />
+</Solution>

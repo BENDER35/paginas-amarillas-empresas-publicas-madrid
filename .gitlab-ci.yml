@@ -1,0 +1,43 @@
+# CI de GitLab:
+# 1) Compila y prueba la versión Java (Linux) y la .NET en cada push.
+# 2) Espejo GitLab -> GitHub: empuja todas las ramas y etiquetas a GitHub
+#    (doc path: docs/MIRROR.md). Requiere la variable de CI
+#    GH_MIRROR_TOKEN (token de GitHub con permiso de contenido, enmascarada).
+#    El espejo GitHub -> GitLab lo realiza el "pull mirror" nativo de GitLab
+#    configurado en el proyecto (variable mirror_trigger_builds=false para
+#    no crear bucles de pipelines).
+
+stages:
+  - test
+  - mirror
+
+variables:
+  GIT_DEPTH: "0"
+
+java:
+  stage: test
+  image: maven:3.9-eclipse-temurin-17
+  script:
+    - cd java && mvn -B package
+    - java -jar target/paginas-amarillas-empresas-publicas-madrid-1.0.0-jar-with-dependencies.jar --self-test
+
+dotnet:
+  stage: test
+  image: mcr.microsoft.com/dotnet/sdk:10.0
+  script:
+    - dotnet run --project dotnet/PaginasAmarillas.Cli -c Release -- --self-test
+    - dotnet build dotnet/PaginasAmarillas.Windows -c Release -v q --nologo
+
+mirror-a-github:
+  stage: mirror
+  image: alpine/git:latest
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+  script:
+    - |
+      if [ -z "$GH_MIRROR_TOKEN" ]; then
+        echo "Variable GH_MIRROR_TOKEN no definida: se omite el espejo a GitHub (ver docs/MIRROR.md)."
+        exit 0
+      fi
+    - git remote add github "https://x-access-token:${GH_MIRROR_TOKEN}@github.com/BENDER35/paginas-amarillas-empresas-publicas-madrid.git" || git remote set-url github "https://x-access-token:${GH_MIRROR_TOKEN}@github.com/BENDER35/paginas-amarillas-empresas-publicas-madrid.git"
+    - git push github --mirror

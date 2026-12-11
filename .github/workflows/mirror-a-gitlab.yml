@@ -1,0 +1,26 @@
+name: Espejo a GitLab (alternativo)
+
+# El espejo principal GitHub -> GitLab es el "pull mirror" nativo de GitLab
+# (ver docs/MIRROR.md). Este workflow queda como vía alternativa activable:
+# basta definir el secreto GITLAB_TOKEN en GitHub (Settings > Secrets) con un
+# token de GitLab con permisos de repositorio. Sin el secreto no hace nada.
+# Cuando el push ya está en GitLab por el pull mirror, `git push --mirror`
+# no crea commits nuevos: es idempotente y no hay bucle.
+
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+
+jobs:
+  mirror:
+    if: ${{ secrets.GITLAB_TOKEN != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Empujar espejo a GitLab
+        run: |
+          git remote add gitlab "https://oauth2:${{ secrets.GITLAB_TOKEN }}@gitlab.com/BENDER_5000/paginas-amarillas-empresas-publicas-madrid.git"
+          git push gitlab --mirror

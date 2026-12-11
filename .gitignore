@@ -1,0 +1,18 @@
+# Java
+java/target/
+*.class
+
+# .NET
+dotnet/*/bin/
+dotnet/*/obj/
+*.user
+
+# Release local (se genera con scripts/crear_release_zip.sh)
+dist/
+*.zip
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

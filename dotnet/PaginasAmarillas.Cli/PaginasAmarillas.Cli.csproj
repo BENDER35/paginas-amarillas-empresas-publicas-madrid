@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>PaginasAmarillas.Cli</RootNamespace>
+    <AssemblyName>PaginasAmarillas</AssemblyName>
+    <Description>Páginas Amarillas de las Empresas Públicas de Madrid — versión .NET consola (misma lógica que la GUI de Windows)</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PaginasAmarillas.Core\PaginasAmarillas.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Compilar y probar (JUnit + self-test)
+        working-directory: java
+        run: |
+          mvn -B package
+          java -jar target/paginas-amarillas-empresas-publicas-madrid-1.0.0-jar-with-dependencies.jar --self-test
+
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Pruebas de la consola .NET
+        run: dotnet run --project dotnet/PaginasAmarillas.Cli -c Release -- --self-test
+      - name: Compilar la ventana de Windows (también desde Linux)
+        run: dotnet build dotnet/PaginasAmarillas.Windows -c Release --nologo -v q

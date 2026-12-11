@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Permite compilar/publicar la versión de Windows también desde Linux/macOS -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>PaginasAmarillas.Windows</RootNamespace>
+    <AssemblyName>PaginasAmarillas-EmpresasPublicasMadrid</AssemblyName>
+    <Description>Páginas Amarillas de las Empresas Públicas de Madrid — versión para Windows (.NET, WinForms)</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PaginasAmarillas.Core\PaginasAmarillas.Core.csproj" />
+  </ItemGroup>
+
+</Project>
