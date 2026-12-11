@@ -52,7 +52,7 @@ python3 tools/extraer_datos_oficiales.py   # rexenera la base de datos dende la 
 
 ```bash
 cd java && mvn package
-cd dotnet && dotnet build PaginasAmarillasEmpresasPublicasMadrid.sln
+cd dotnet && dotnet build PaginasAmarillasEmpresasPublicasMadrid.slnx
 dotnet publish PaginasAmarillas.Windows -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
 ```
 

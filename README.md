@@ -68,7 +68,7 @@ En .NET los comandos son los mismos (`PaginasAmarillas.Cli --buscar "canal agua"
 cd java && mvn package        # genera target/*-jar-with-dependencies.jar y ejecuta los tests JUnit
 
 # .NET (Windows) — sin dependencias más allá del SDK de .NET 10
-cd dotnet && dotnet build PaginasAmarillasEmpresasPublicasMadrid.sln
+cd dotnet && dotnet build PaginasAmarillasEmpresasPublicasMadrid.slnx
 dotnet publish PaginasAmarillas.Windows -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
 ```
 

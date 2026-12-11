@@ -52,7 +52,7 @@ python3 tools/extraer_datos_oficiales.py   # regenerates the database from the o
 
 ```bash
 cd java && mvn package                                   # Java 17+, runs JUnit 5 tests
-cd dotnet && dotnet build PaginasAmarillasEmpresasPublicasMadrid.sln
+cd dotnet && dotnet build PaginasAmarillasEmpresasPublicasMadrid.slnx
 dotnet publish PaginasAmarillas.Windows -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
 ```
 
