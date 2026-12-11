@@ -1,3 +1,5 @@
+# CI de GitLab (allow_failure: el grupo puede agotar la cuota CI gratuita de gitlab.com;
+# el espejo GL->GH nativo no depende de CI, ver docs/MIRROR.md):
 # CI de GitLab:
 # 1) Compila y prueba la versión Java (Linux) y la .NET en cada push.
 # 2) Espejo GitLab -> GitHub: empuja todas las ramas y etiquetas a GitHub
@@ -15,6 +17,7 @@ variables:
   GIT_DEPTH: "0"
 
 java:
+  allow_failure: true
   stage: test
   image: maven:3.9-eclipse-temurin-17
   script:
@@ -22,6 +25,7 @@ java:
     - java -jar target/paginas-amarillas-empresas-publicas-madrid-1.0.0-jar-with-dependencies.jar --self-test
 
 dotnet:
+  allow_failure: true
   stage: test
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
@@ -29,6 +33,7 @@ dotnet:
     - dotnet build dotnet/PaginasAmarillas.Windows -c Release -v q --nologo
 
 mirror-a-github:
+  allow_failure: true
   stage: mirror
   image: alpine/git:latest
   rules:
