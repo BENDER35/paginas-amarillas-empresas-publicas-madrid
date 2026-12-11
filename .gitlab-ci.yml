@@ -1,13 +1,12 @@
-# CI de GitLab (allow_failure: el grupo puede agotar la cuota CI gratuita de gitlab.com;
-# el espejo GL->GH nativo no depende de CI, ver docs/MIRROR.md):
-# CI de GitLab:
-# 1) Compila y prueba la versión Java (Linux) y la .NET en cada push.
-# 2) Espejo GitLab -> GitHub: empuja todas las ramas y etiquetas a GitHub
-#    (doc path: docs/MIRROR.md). Requiere la variable de CI
-#    GH_MIRROR_TOKEN (token de GitHub con permiso de contenido, enmascarada).
-#    El espejo GitHub -> GitLab lo realiza el "pull mirror" nativo de GitLab
-#    configurado en el proyecto (variable mirror_trigger_builds=false para
-#    no crear bucles de pipelines).
+# CI de GitLab (allow_failure: el grupo puede agotar la cuota CI gratuita
+# de gitlab.com; el espejo GL->GH principal es el push mirror nativo de
+# GitLab y no depende de CI. La CI principal corre en GitHub Actions.)
+# 1) Compila y prueba Java y .NET en cada push (si hay cuota).
+# 2) Respaldo del espejo GitLab -> GitHub: el job mirror-a-github empuja
+#    todas las ramas y etiquetas a GitHub con un clon --mirror limpio,
+#    usando la variable enmascarada GH_MIRROR_TOKEN.
+#    El espejo GitHub -> GitLab lo hace GitHub Actions
+#    (.github/workflows/mirror-a-gitlab.yml). Detalles: docs/MIRROR.md
 
 stages:
   - test
