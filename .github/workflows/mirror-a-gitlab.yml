@@ -3,8 +3,11 @@ name: Mirror to GitLab
 # Espejo GitHub -> GitLab. Requiere el secreto GITLAB_TOKEN en GitHub
 # (token de proyecto de GitLab con read/write repository, ver docs/MIRROR.md).
 # Sin el secreto, el paso de push se omite y el workflow termina bien.
-# `git push --mirror` sobre refs ya sincronizadas no crea eventos nuevos:
-# no hay bucle entre espejos.
+#
+# Se hace un `git clone --mirror` limpio (el repositorio es público) en vez
+# de usar actions/checkout: checkout crea refs origin/* ocultas que GitLab
+# rechaza y no trae todas las ramas. El clon espejo trae heads+tags exactos.
+# Empujar refs ya sincronizadas no crea eventos nuevos: no hay bucle.
 
 on: [push]
 
@@ -14,14 +17,13 @@ jobs:
     env:
       GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - name: Push mirror to GitLab
         run: |
           if [ -z "$GITLAB_TOKEN" ]; then
             echo "GITLAB_TOKEN no definido: se omite el espejo (ver docs/MIRROR.md)."
             exit 0
           fi
-          git remote add gitlab "https://oauth2:${GITLAB_TOKEN}@gitlab.com/BENDER_5000/paginas-amarillas-empresas-publicas-madrid.git"
-          git push gitlab --mirror
+          rm -rf /tmp/mirror.git
+          git clone --mirror https://github.com/BENDER35/paginas-amarillas-empresas-publicas-madrid.git /tmp/mirror.git
+          cd /tmp/mirror.git
+          git push "https://oauth2:${GITLAB_TOKEN}@gitlab.com/BENDER_5000/paginas-amarillas-empresas-publicas-madrid.git" --mirror
