@@ -97,3 +97,20 @@ El repositorio vive en GitHub y se **espeja automáticamente en GitLab en ambas 
 ## Licencia y datos
 
 Código bajo licencia **MIT** (ver [`LICENSE`](LICENSE)). Los datos proceden de portales oficiales de transparencia y webs públicas de las entidades; úsalos verificando la fuente enlazada en la ficha de cada empresa.
+
+<!-- PLATAFORMAS:INICIO -->
+## Plataformas: Windows · Android (APK) · Termux y espejo GitHub <-> GitLab
+
+| Plataforma | Versión en este repo | Uso |
+|---|---|---|
+| Linux | Programa principal del repo (`dotnet/PaginasAmarillas.Cli/PaginasAmarillas.Cli.csproj`) | Ejecuta el programa como indica el README principal |
+| Windows | `windows/paginas-amarillas-empresas-publicas-madrid.cmd` / `windows/paginas-amarillas-empresas-publicas-madrid.ps1`, o el proyecto .NET: `dotnet/PaginasAmarillas.Cli/PaginasAmarillas.Cli.csproj`, `dotnet/PaginasAmarillas.Core/PaginasAmarillas.Core.csproj` | `powershell -ExecutionPolicy Bypass -File windows\paginas-amarillas-empresas-publicas-madrid.ps1 --list` · `windows\paginas-amarillas-empresas-publicas-madrid.cmd` |
+| Android (APK) | `android/paginas-amarillas-empresas-publicas-madrid.apk` (WebView + puente a Termux) | Instala el APK y pulsa «Ejecutar en Termux» (requiere Termux de F-Droid) |
+| Termux | `termux/paginas-amarillas-empresas-publicas-madrid.sh` | `bash termux/paginas-amarillas-empresas-publicas-madrid.sh --install` · `bash termux/paginas-amarillas-empresas-publicas-madrid.sh --list` · `bash termux/paginas-amarillas-empresas-publicas-madrid.sh --run 1` |
+
+- **Espejo bidireccional automático:** GitHub: https://github.com/BENDER35/paginas-amarillas-empresas-publicas-madrid · GitLab: https://gitlab.com/BENDER_5000/paginas-amarillas-empresas-publicas-madrid
+- GitLab → GitHub: *push mirror* nativo de GitLab (Settings → Repository → Mirroring) + respaldo `mirror-pull-gitlab.yml`.
+- GitHub → GitLab: workflow `mirror-to-gitlab.yml` + `scripts/mirror.sh --to gitlab` (sin `--force`; si diverge, avisa).
+- Verificar sin escribir: `bash scripts/mirror.sh --to gitlab --verify` y `bash scripts/mirror.sh --to github --verify`.
+- Detalle completo y comandos de compilación: [`PLATAFORMAS.md`](PLATAFORMAS.md).
+<!-- PLATAFORMAS:FIN -->
